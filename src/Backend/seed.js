@@ -29,7 +29,7 @@ const productos1 = [
   new Producto("aspiradora robot", 340000, 25),
   new Producto("licuadora de vaso vidrio", 75000, 70),
   new Producto("procesadora de alimentos", 110000, 50),
-  new Producto("batidora planetaria", 260000, 35),
+  new Producto("batidora", 260000, 35),
   new Producto("batidora de mano", 48000, 80),
   new Producto("pava electrica acero inox", 42000, 120),
   new Producto("plancha a vapor", 55000, 65),

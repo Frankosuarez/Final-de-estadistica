@@ -61,6 +61,10 @@ function cargarTablaDeProductos(categoria)
 
     tabla.appendChild(btn);
 
+    //tablas con las estadisticas
+    const contenedorDeEstadisticas = document.getElementById("estadisticas");
+    const estadisticas = generarContenedorEstadisticas(categoria);
+    contenedorDeEstadisticas.appendChild(estadisticas);
 
     //cargar graficos
 
@@ -109,10 +113,7 @@ function cargarTablaDeProductos(categoria)
 
     actualizarGraficos(categoria);
 
-    //cargar tablas con las estadisticas
-    const contenedorDeEstadisticas = document.getElementById("estadisticas");
-    const estadisticas = generarContenedorEstadisticas(categoria);
-    contenedorDeEstadisticas.appendChild(estadisticas);
+    
 }
 
 
