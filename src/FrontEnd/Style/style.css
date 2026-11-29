@@ -565,3 +565,8 @@ h1, h2, h3 {
     text-decoration-thickness: 4px;
     text-underline-offset: 10px;
 }
+
+.histograma{
+    border: 3px solid #0bab19;
+    border-radius: 30px;
+}

@@ -9,6 +9,7 @@ import { renderizarGraficoCircular } from "./Graficos/GraficoCircular.js";
 import { renderizarGraficoDeDispersion } from "./Graficos/graficoDeDispersion.js";
 import { renderizarGraficoDeCaja } from "./Graficos/graficoDeCaja.js";
 import { RenderizarGraficoDeLineas } from "./Graficos/graficoDeLineas.js";
+import { renderizarHistograma } from "./Graficos/histograma.js";
 
 import { listarPorcentajes } from "./TablaDeGraficos/TablaGraficoCircular.js";
 import { generarTablaDeCaja } from "./TablaDeGraficos/TablaDeGraficoCaja.js";
@@ -77,7 +78,7 @@ function cargarTablaDeProductos(categoria)
     contenedorDispersion.appendChild(canvasDispersion);
 
     
-    //grafico de caja y su tabla de datos
+    //grafico de caja
     const contenedorCaja = document.createElement("div");
     contenedorCaja.id = "grafico-de-caja-contenedor";
     contenedorCaja.className = "grafico-de-caja-contenedor";
@@ -86,12 +87,24 @@ function cargarTablaDeProductos(categoria)
     canvasCaja.id = "grafico-de-caja";
 
     const tablaDeCaja = generarTablaDeCaja(categoria);
-
     contenedorCaja.appendChild(tablaDeCaja);
     contenedorCaja.appendChild(canvasCaja);
 
+    //histograma
+    const contenedorDeHistograma = document.createElement("div")
+    contenedorDeHistograma.id = "histograma-contenedor";
+    contenedorDeHistograma.className = "histograma-contenedor";
+
+    const histograma = document.createElement("canvas");
+    histograma.className = "histograma";
+
+    contenedorDeHistograma.appendChild(histograma);
+
+    renderizarHistograma(histograma, categoria);
+
     contenedorDeGraficos.appendChild(contenedorDispersion);
     contenedorDeGraficos.appendChild(contenedorCaja);
+    contenedorDeGraficos.appendChild(histograma);
     
 
     actualizarGraficos(categoria);

@@ -15,7 +15,6 @@ const categoria5 = new Categoria("Limpieza");
 const categoria6 = new Categoria("Vinoteca");
 const categoria7 = new Categoria("Deportes");
 
-// Electrodomesticos (50 productos - precios en ARS)
 const productos1 = [
   new Producto("televisor smart 50 pulgadas", 650000, 40),
   new Producto("computadora notebook i5", 980000, 32),
@@ -69,7 +68,6 @@ const productos1 = [
   new Producto("balanza de cocina digital", 22000, 140)
 ];
 
-// Fiambreria (50 productos - precios en ARS por kg o unidad segun corresponda)
 const productos2 = [
   new Producto("jamon cocido natural kg", 14500, 900),
   new Producto("queso tybo barra kg", 11200, 840),
@@ -123,7 +121,6 @@ const productos2 = [
   new Producto("pan de miga salvado paquete", 4600, 420)
 ];
 
-// Jugueteria (50 productos - precios en ARS)
 const productos3 = [
   new Producto("auto coleccion metalico tipo hot wheels", 6500, 1200),
   new Producto("auto a control remoto recargable", 42000, 100),
@@ -177,7 +174,6 @@ const productos3 = [
   new Producto("pistola lanzadardos espuma", 27000, 170)
 ];
 
-// Muebleria (50 productos - precios en ARS)
 const productos4 = [
   new Producto("sillon sofa 3 cuerpos chenille", 520000, 200),
   new Producto("mesa comedor madera maciza 160cm", 340000, 300),
@@ -231,7 +227,6 @@ const productos4 = [
   new Producto("modular cristalero vajillero", 430000, 75)
 ];
 
-// Limpieza (50 productos - precios en ARS)
 const productos5 = [
   new Producto("lavandina concentrada 1L", 1600, 850),
   new Producto("lavandina en gel 750ml", 2300, 620),
@@ -285,7 +280,6 @@ const productos5 = [
   new Producto("cesto plastico residuos vaiven 15L", 9200, 230)
 ];
 
-// Vinoteca (50 productos - precios en ARS)
 const productos6 = [
   new Producto("malbec reserva bodega mendocina 750ml", 18500, 420),
   new Producto("malbec joven clasico 750ml", 7800, 890),
@@ -339,7 +333,6 @@ const productos6 = [
   new Producto("cava de madera para 6 botellas", 19500, 115)
 ];
 
-// Deportes (50 productos - precios en ARS)
 const productos7 = [
   new Producto("pelota de futbol profesional n5", 48000, 210),
   new Producto("pelota de futbol entrenamiento n5", 26000, 340),
