@@ -86,7 +86,6 @@ function cargarTablaDeProductos(categoria)
     canvasCaja.id = "grafico-de-caja";
 
     const tablaDeCaja = generarTablaDeCaja(categoria);
-    console.log("tabla:",tablaDeCaja)
 
     contenedorCaja.appendChild(tablaDeCaja);
     contenedorCaja.appendChild(canvasCaja);

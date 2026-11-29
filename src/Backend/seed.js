@@ -11,58 +11,404 @@ const categoria1 = new Categoria("Electrodomesticos");
 const categoria2 = new Categoria("Fiambreria");
 const categoria3 = new Categoria("Jugueteria");
 const categoria4 = new Categoria("Muebleria");
+const categoria5 = new Categoria("Limpieza");
+const categoria6 = new Categoria("Vinoteca");
+const categoria7 = new Categoria("Deportes");
 
-const producto1 = new Producto("televisor", 1800, 40);
-const producto2 = new Producto("computadora", 2200, 32);
-const producto3 = new Producto("celular", 700, 75);
-const producto4 = new Producto("microondas", 1200, 60);
-const producto5 = new Producto("cafetera", 900, 68);
-const producto6 = new Producto("tostadora", 500, 82);
+// Electrodomesticos (50 productos - precios en ARS)
+const productos1 = [
+  new Producto("televisor smart 50 pulgadas", 650000, 40),
+  new Producto("computadora notebook i5", 980000, 32),
+  new Producto("celular gama media", 450000, 75),
+  new Producto("microondas digital 20L", 190000, 60),
+  new Producto("cafetera de filtro", 65000, 68),
+  new Producto("tostadora electrica", 45000, 82),
+  new Producto("heladera con freezer no frost", 1150000, 22),
+  new Producto("lavarropas automatico 8kg", 820000, 28),
+  new Producto("aire acondicionado split 3000f", 790000, 30),
+  new Producto("aspiradora trineo", 145000, 45),
+  new Producto("aspiradora robot", 340000, 25),
+  new Producto("licuadora de vaso vidrio", 75000, 70),
+  new Producto("procesadora de alimentos", 110000, 50),
+  new Producto("batidora planetaria", 260000, 35),
+  new Producto("batidora de mano", 48000, 80),
+  new Producto("pava electrica acero inox", 42000, 120),
+  new Producto("plancha a vapor", 55000, 65),
+  new Producto("plancha seca", 32000, 90),
+  new Producto("secador de pelo profesional", 60000, 85),
+  new Producto("planchita de pelo ceramica", 52000, 95),
+  new Producto("afeitadora electrica", 85000, 60),
+  new Producto("cortadora de pelo", 49000, 72),
+  new Producto("ventilador de pie 20 pulgadas", 88000, 110),
+  new Producto("ventilador de techo con luz", 135000, 42),
+  new Producto("caloventor electrico", 35000, 95),
+  new Producto("estufa halogena", 44000, 78),
+  new Producto("horno electrico 45L", 175000, 52),
+  new Producto("freidora de aire 5L", 155000, 88),
+  new Producto("sandwichea electrica", 39000, 105),
+  new Producto("waflera antiadherente", 46000, 64),
+  new Producto("exprimidor electrico", 36000, 92),
+  new Producto("juguera extractora", 125000, 38),
+  new Producto("cafetera expresso", 290000, 34),
+  new Producto("molinillo de cafe", 38000, 75),
+  new Producto("parlante bluetooth portatil", 115000, 90),
+  new Producto("barra de sonido", 240000, 40),
+  new Producto("auriculares inalambricos", 68000, 130),
+  new Producto("tablet 10 pulgadas", 280000, 48),
+  new Producto("monitor led 24 pulgadas", 230000, 55),
+  new Producto("impresora multifuncion", 265000, 36),
+  new Producto("router wifi doble banda", 58000, 85),
+  new Producto("consola de videojuegos", 950000, 20),
+  new Producto("secarropas centrifugo", 185000, 44),
+  new Producto("lavavajillas 12 cubiertos", 890000, 15),
+  new Producto("campana extractora cocina", 210000, 30),
+  new Producto("cocina a gas 4 hornallas", 540000, 26),
+  new Producto("anafe electrico 2 hornallas", 92000, 48),
+  new Producto("termotanque electrico 80L", 370000, 24),
+  new Producto("balanza digital de bano", 28000, 115),
+  new Producto("balanza de cocina digital", 22000, 140)
+];
 
-const productos1 = [producto1, producto2, producto3, producto4, producto5, producto6];
+// Fiambreria (50 productos - precios en ARS por kg o unidad segun corresponda)
+const productos2 = [
+  new Producto("jamon cocido natural kg", 14500, 900),
+  new Producto("queso tybo barra kg", 11200, 840),
+  new Producto("salame milan kg", 16800, 500),
+  new Producto("queso cheddar fetas kg", 15000, 97),
+  new Producto("queso roquefort kg", 19500, 300),
+  new Producto("jamon cocido economico kg", 8900, 200),
+  new Producto("jamon crudo serrano kg", 28000, 180),
+  new Producto("bondiola curada kg", 24500, 220),
+  new Producto("mortadela con pistacho kg", 11800, 450),
+  new Producto("mortadela bocha kg", 8500, 600),
+  new Producto("salchichon primavera kg", 7900, 520),
+  new Producto("longaniza calabresa kg", 17200, 310),
+  new Producto("cantimpalo kg", 18400, 290),
+  new Producto("chorizo seco criollo kg", 16500, 340),
+  new Producto("lomito ahumado kg", 19800, 260),
+  new Producto("pastron cocido kg", 21500, 150),
+  new Producto("panceta ahumada kg", 18900, 380),
+  new Producto("panceta salada kg", 16200, 270),
+  new Producto("queso cremoso horma kg", 9200, 1100),
+  new Producto("queso port salut kg", 10400, 750),
+  new Producto("queso port salut light kg", 11000, 480),
+  new Producto("queso mozzarella kg", 10800, 950),
+  new Producto("queso reggianito kg", 22000, 320),
+  new Producto("queso sardo estacionado kg", 20500, 360),
+  new Producto("queso provolone kg", 19200, 280),
+  new Producto("queso pategras kg", 17500, 410),
+  new Producto("queso gruyere kg", 24000, 190),
+  new Producto("queso brie unidad 150g", 6800, 210),
+  new Producto("queso camembert unidad 150g", 7100, 185),
+  new Producto("queso azul nacional kg", 17800, 240),
+  new Producto("queso untable pote 300g", 3400, 820),
+  new Producto("ricota fresca kg", 5800, 430),
+  new Producto("aceitunas verdes sueltas kg", 6500, 620),
+  new Producto("aceitunas negras sueltas kg", 7800, 410),
+  new Producto("aceitunas rellenas con morron kg", 9400, 330),
+  new Producto("pickles mixtos kg", 6200, 290),
+  new Producto("berenjenas al escabeche frasco", 5400, 250),
+  new Producto("morrones asados frasco", 6100, 230),
+  new Producto("palmitos enteros lata", 4800, 370),
+  new Producto("salsa golf pote 250g", 2100, 540),
+  new Producto("mayonesa clasica 500g", 2600, 680),
+  new Producto("mostaza de dijon frasco", 4500, 210),
+  new Producto("pate de foie lata", 1800, 610),
+  new Producto("picadillo de carne lata", 1600, 640),
+  new Producto("leberwurst unidad 200g", 3200, 390),
+  new Producto("queso de cerdo kg", 9600, 310),
+  new Producto("matambre arrollado casero kg", 18500, 275),
+  new Producto("lengua a la vinagreta kg", 16900, 160),
+  new Producto("pan de miga blanco paquete", 4200, 580),
+  new Producto("pan de miga salvado paquete", 4600, 420)
+];
 
-const producto7 = new Producto("jamon", 20, 900);
-const producto8 = new Producto("queso", 30, 840);
-const producto9 = new Producto("salame", 40, 500);
-const producto10 = new Producto("cheddar", 60, 97);
-const producto11 = new Producto("roquefort", 50, 300);
-const producto12 = new Producto("jamon economico", 110, 200);
+// Jugueteria (50 productos - precios en ARS)
+const productos3 = [
+  new Producto("auto coleccion metalico tipo hot wheels", 6500, 1200),
+  new Producto("auto a control remoto recargable", 42000, 100),
+  new Producto("pistola de burbujas automatica", 12500, 160),
+  new Producto("consola portatil tipo tetris", 9800, 80),
+  new Producto("tablero de ajedrez magnetico", 22000, 90),
+  new Producto("cartas de uno clasico", 8500, 250),
+  new Producto("juego de mesa teg", 48000, 75),
+  new Producto("juego de mesa monopolio", 45000, 85),
+  new Producto("juego de mesa jenga madera", 18500, 190),
+  new Producto("juego de mesa carrera de mente", 39000, 65),
+  new Producto("juego de mesa pictionary", 36000, 70),
+  new Producto("rompecabezas 1000 piezas", 24000, 140),
+  new Producto("rompecabezas infantil 100 piezas", 11500, 210),
+  new Producto("bloques encastrables 200 piezas", 29000, 150),
+  new Producto("set construccion ladrillos tipo lego", 54000, 95),
+  new Producto("muneca articulada con accesorios", 32000, 180),
+  new Producto("bebe de juguete con mamadera", 27500, 130),
+  new Producto("cochecito para munecas plegable", 38000, 60),
+  new Producto("figura de accion superheroe 30cm", 26000, 220),
+  new Producto("dinosaurio de goma grande", 19500, 175),
+  new Producto("peluche oso mediano 40cm", 23000, 165),
+  new Producto("peluche capibara 30cm", 18000, 310),
+  new Producto("pelota de futbol numero 5", 25000, 240),
+  new Producto("pelota de basquet goma", 22500, 145),
+  new Producto("pelota saltarina con manija", 16000, 110),
+  new Producto("monopatin infantil 3 ruedas", 58000, 70),
+  new Producto("patines extensibles 4 ruedas", 64000, 55),
+  new Producto("bicicleta infantil rodado 16", 185000, 30),
+  new Producto("pata pata caminador", 46000, 80),
+  new Producto("triciclo infantil con manija", 79000, 45),
+  new Producto("cocinita de juguete plastica", 68000, 50),
+  new Producto("set de herramientas de juguete", 21000, 125),
+  new Producto("set de doctor maletin", 19000, 140),
+  new Producto("caja registradora de juguete", 34000, 85),
+  new Producto("masa moldeable pack 6 colores", 11000, 290),
+  new Producto("slime pote grande brillante", 5500, 410),
+  new Producto("pizarra magica infantil", 14500, 195),
+  new Producto("xilofono de madera infantil", 17000, 135),
+  new Producto("guitarra criolla de juguete", 24500, 90),
+  new Producto("teclado musical infantil", 37000, 75),
+  new Producto("camion volcador plastico grande", 28000, 115),
+  new Producto("pista de autos con lanzador", 49000, 88),
+  new Producto("tren a pilas con vias", 35000, 92),
+  new Producto("avion de juguete a friccion", 13000, 200),
+  new Producto("barco pirata de juguete", 31000, 68),
+  new Producto("cubo magico 3x3 velocidad", 9500, 320),
+  new Producto("yoyo profesional", 7800, 260),
+  new Producto("soga para saltar con contador", 8200, 280),
+  new Producto("set de arcos de futbol plegables", 33000, 62),
+  new Producto("pistola lanzadardos espuma", 27000, 170)
+];
 
-const productos2 = [producto7, producto8, producto9, producto10, producto11, producto12];
+// Muebleria (50 productos - precios en ARS)
+const productos4 = [
+  new Producto("sillon sofa 3 cuerpos chenille", 520000, 200),
+  new Producto("mesa comedor madera maciza 160cm", 340000, 300),
+  new Producto("silla comedor tapizada unidad", 78000, 650),
+  new Producto("escritorio oficina melamina 120cm", 145000, 250),
+  new Producto("estante flotante madera 80cm", 24000, 350),
+  new Producto("armario ropero 2 puertas corredizas", 390000, 360),
+  new Producto("sillon individual poltrona", 245000, 140),
+  new Producto("sofa cama 2 plazas", 480000, 95),
+  new Producto("mesa ratona centro living", 115000, 210),
+  new Producto("mesa de luz 2 cajones", 68000, 420),
+  new Producto("comoda cajonera 5 cajones", 230000, 180),
+  new Producto("chifonier 6 cajones alto", 250000, 150),
+  new Producto("placard 6 puertas y 3 cajones", 460000, 120),
+  new Producto("cama 2 plazas madera", 260000, 190),
+  new Producto("cama 1 plaza juvenil", 165000, 240),
+  new Producto("cama cucheta doble madera", 320000, 110),
+  new Producto("respaldo de cama sommier 160cm", 125000, 230),
+  new Producto("base sommier 2 plazas", 210000, 175),
+  new Producto("biblioteca 5 estantes melamina", 135000, 290),
+  new Producto("biblioteca estilo industrial hierro y madera", 185000, 165),
+  new Producto("rack panel para tv hasta 65 pulgadas", 195000, 220),
+  new Producto("mesa tv baja nordica", 140000, 260),
+  new Producto("silla de oficina ergonomica", 175000, 310),
+  new Producto("sillon gamer reclinable", 290000, 145),
+  new Producto("escritorio en L esquinero", 225000, 130),
+  new Producto("banqueta alta desayunador", 64000, 380),
+  new Producto("barra desayunadora isla cocina", 240000, 115),
+  new Producto("alacena cocina 120cm 3 puertas", 130000, 205),
+  new Producto("bajo mesada cocina 120cm", 180000, 195),
+  new Producto("despensero escobero 2 puertas", 170000, 170),
+  new Producto("zapatero organizador 3 puertas", 110000, 275),
+  new Producto("perchero de pie madera", 48000, 340),
+  new Producto("recibidor consola entrada", 120000, 160),
+  new Producto("puff baul tapizado", 55000, 390),
+  new Producto("banco pie de cama", 95000, 185),
+  new Producto("mesa plegable tipo valija 180cm", 89000, 280),
+  new Producto("silla plegable reforzada", 36000, 520),
+  new Producto("juego mesa y 4 sillas exterior", 310000, 125),
+  new Producto("reposera madera plegable", 75000, 245),
+  new Producto("hamaca paraguaya con soporte", 155000, 90),
+  new Producto("cambiador cajonera bebe", 270000, 85),
+  new Producto("cuna funcional convertible", 350000, 95),
+  new Producto("juguetero organizador infantil", 98000, 215),
+  new Producto("espejo cuerpo entero con marco", 82000, 265),
+  new Producto("tocador maquillaje con luces", 235000, 105),
+  new Producto("bodega vinoteca madera 12 botellas", 62000, 235),
+  new Producto("carrito auxiliar cocina con ruedas", 86000, 255),
+  new Producto("biombo divisor 3 cuerpos", 118000, 98),
+  new Producto("mesa auxiliar arrime sillon", 59000, 315),
+  new Producto("modular cristalero vajillero", 430000, 75)
+];
 
-const producto13 = new Producto("hot wheels", 14, 1200);
-const producto14 = new Producto("autos a control remoto", 50, 100);
-const producto15 = new Producto("pistola de burbujas", 8, 160);
-const producto16 = new Producto("consola de tetris", 35, 80);
-const producto17 = new Producto("tablero de ajedrez", 30, 90);
-const producto18 = new Producto("cartas de uno", 5, 250);
+// Limpieza (50 productos - precios en ARS)
+const productos5 = [
+  new Producto("lavandina concentrada 1L", 1600, 850),
+  new Producto("lavandina en gel 750ml", 2300, 620),
+  new Producto("detergente liquida lavavajillas 750ml", 2400, 940),
+  new Producto("limpiador liquido pisos pino 900ml", 2100, 780),
+  new Producto("limpiador liquido pisos lavanda 900ml", 2100, 760),
+  new Producto("limpiador liquido pisos eucalipto 900ml", 2150, 590),
+  new Producto("desengrasante cocina gatillo 500ml", 3800, 510),
+  new Producto("limpiavidrios gatillo 500ml", 3200, 470),
+  new Producto("limpiabano antihongos 500ml", 3600, 430),
+  new Producto("desinfectante en aerosol ambientes 360ml", 4200, 680),
+  new Producto("jabon liquido para ropa baja espuma 3L", 9800, 410),
+  new Producto("jabon en polvo alta eficiencia 800g", 4600, 720),
+  new Producto("suavizante para ropa clasico 900ml", 3100, 650),
+  new Producto("quitamanchas liquido ropa color 1L", 4900, 390),
+  new Producto("blanqueador en polvo para ropa 500g", 3400, 350),
+  new Producto("pastillas inodoro pack x3", 2900, 580),
+  new Producto("destapacanerias liquido 1L", 4500, 290),
+  new Producto("limpiador de hornos y parrillas 500ml", 5200, 240),
+  new Producto("limpiador cremoso multiuso 750g", 2800, 610),
+  new Producto("lustramuebles en aerosol 360ml", 4100, 330),
+  new Producto("cera acrilica autobrillo pisos 1L", 6800, 270),
+  new Producto("alcohol etilico 96 grados 500ml", 2700, 800),
+  new Producto("alcohol en gel sanitizante 500ml", 3900, 460),
+  new Producto("esponja fibra verde pack x3", 1900, 920),
+  new Producto("esponja suave amarilla pack x3", 1800, 880),
+  new Producto("esponja virulana acero pack x6", 2500, 540),
+  new Producto("panos microfibra multiuso pack x3", 4400, 490),
+  new Producto("repasador algodon cocina unidad", 2600, 630),
+  new Producto("trapo de piso gris reforzado", 3200, 710),
+  new Producto("escoba plastica cerdas suaves", 6500, 380),
+  new Producto("escobillon barrendero cerdas duras", 7200, 310),
+  new Producto("secador de pisos goma 45cm", 5800, 360),
+  new Producto("mopa plana microfibra con cabo", 14500, 195),
+  new Producto("balde plastico 12L con manija", 6900, 340),
+  new Producto("balde escurridor con mopa centrifuga", 38000, 115),
+  new Producto("palita y cepillo de mano", 4300, 420),
+  new Producto("guantes latex domesticos talle M", 3500, 670),
+  new Producto("guantes nitrilo reforzados talle L", 5400, 440),
+  new Producto("bolsas residuo consorcio 60x90 x10u", 4800, 550),
+  new Producto("bolsas residuo medianas 45x60 x30u", 3100, 890),
+  new Producto("rollo cocina doble hoja pack x3", 4200, 790),
+  new Producto("papel higienico hoja simple pack x4", 3600, 860),
+  new Producto("papel higienico doble hoja pack x6", 7400, 530),
+  new Producto("cepillo limpiar inodoro con soporte", 6100, 280),
+  new Producto("cepillo limpiar botellas y vasos", 3700, 320),
+  new Producto("plumero atrapapolvo microfibra", 5600, 260),
+  new Producto("limpiador de acero inoxidable 250ml", 4700, 210),
+  new Producto("antihumedad deshumidificador ambiente 450g", 6900, 300),
+  new Producto("bolitas naftalina antipolillas 200g", 2200, 450),
+  new Producto("cesto plastico residuos vaiven 15L", 9200, 230)
+];
 
-const productos3 = [producto13, producto14, producto15, producto16, producto17, producto18];
+// Vinoteca (50 productos - precios en ARS)
+const productos6 = [
+  new Producto("malbec reserva bodega mendocina 750ml", 18500, 420),
+  new Producto("malbec joven clasico 750ml", 7800, 890),
+  new Producto("malbec gran reserva roble 750ml", 34000, 160),
+  new Producto("cabernet sauvignon valle de uco 750ml", 16200, 310),
+  new Producto("cabernet franc reserva 750ml", 22500, 190),
+  new Producto("syrah mendocino 750ml", 11400, 240),
+  new Producto("bonarda clasico 750ml", 8200, 360),
+  new Producto("tempranillo crianza 750ml", 13900, 175),
+  new Producto("pinot noir patagonia 750ml", 21000, 145),
+  new Producto("merlot reserva 750ml", 14500, 180),
+  new Producto("blend tintos reserva 750ml", 24800, 155),
+  new Producto("chardonnay reserva 750ml", 15400, 260),
+  new Producto("sauvignon blanc fresco 750ml", 10900, 330),
+  new Producto("torrontes salteno 750ml", 9200, 390),
+  new Producto("pinot grigio blanco 750ml", 11800, 170),
+  new Producto("viognier blanco 750ml", 13200, 130),
+  new Producto("rose dulce natural 750ml", 8900, 410),
+  new Producto("espumante extra brut metodo tradicional 750ml", 26500, 220),
+  new Producto("espumante brut nature 750ml", 29000, 150),
+  new Producto("espumante demi sec 750ml", 14200, 280),
+  new Producto("vino tinto en caja tetrabrik 1L", 3900, 950),
+  new Producto("vino blanco en caja tetrabrik 1L", 3700, 620),
+  new Producto("vino rosado en caja tetrabrik 1L", 3800, 480),
+  new Producto("fernet herbal 750ml", 14800, 740),
+  new Producto("fernet herbal 1L", 18900, 520),
+  new Producto("aperitivo rojo clasico 950ml", 9600, 610),
+  new Producto("aperitivo blanco 950ml", 9400, 340),
+  new Producto("gin london dry artesanal 700ml", 27500, 185),
+  new Producto("gin botanico patagonico 700ml", 31000, 120),
+  new Producto("whisky blended escoces 750ml", 38000, 165),
+  new Producto("whisky bourbon americano 750ml", 44000, 95),
+  new Producto("ron dorado anejo 750ml", 23000, 140),
+  new Producto("vodka neutro 750ml", 15600, 270),
+  new Producto("licor de dulce de leche 700ml", 12800, 210),
+  new Producto("licor de cafe 700ml", 13400, 150),
+  new Producto("licor de naranja triple sec 700ml", 14900, 110),
+  new Producto("pisco peruano 750ml", 25500, 85),
+  new Producto("tequila blanco 750ml", 36500, 90),
+  new Producto("cerveza rubia artesanal botella 500ml", 4200, 640),
+  new Producto("cerveza ipa artesanal lata 473ml", 3900, 580),
+  new Producto("cerveza stout negra artesanal 500ml", 4400, 320),
+  new Producto("cerveza golden ale pack x6 latas", 18500, 230),
+  new Producto("sidra tirada botella 750ml", 6800, 370),
+  new Producto("copon de cristal para vino tinto unidad", 7500, 290),
+  new Producto("copon de cristal para vino blanco unidad", 7200, 210),
+  new Producto("copa flauta para espumante unidad", 6900, 240),
+  new Producto("sacacorchos profesional doble apoyo", 8400, 195),
+  new Producto("hielera acero inoxidable con pinza", 22000, 105),
+  new Producto("decantador de vidrio para vino 1L", 28500, 75),
+  new Producto("cava de madera para 6 botellas", 19500, 115)
+];
 
-const producto19 = new Producto("sillon", 200, 200);
-const producto20 = new Producto("mesas", 150, 300);
-const producto21 = new Producto("sillas", 30, 650);
-const producto22 = new Producto("escritorios", 180, 250);
-const producto23 = new Producto("estantes", 120, 350);
-const producto24 = new Producto("armarios", 135, 360);
-
-const productos4 = [producto19, producto20, producto21, producto22, producto23, producto24];
+// Deportes (50 productos - precios en ARS)
+const productos7 = [
+  new Producto("pelota de futbol profesional n5", 48000, 210),
+  new Producto("pelota de futbol entrenamiento n5", 26000, 340),
+  new Producto("pelota de basquet indoor outdoor n7", 42000, 160),
+  new Producto("pelota de voley cosida n5", 34000, 185),
+  new Producto("pelota de rugby n5", 39000, 120),
+  new Producto("pelota de hockey sobre cesped", 14500, 250),
+  new Producto("botines futbol cesped sintetico", 95000, 110),
+  new Producto("zapatillas running amortiguacion", 135000, 145),
+  new Producto("canilleras futbol con tobilleras", 18000, 290),
+  new Producto("guantes arquero palma latex", 36000, 130),
+  new Producto("guantes gimnasio entrenamiento", 19500, 240),
+  new Producto("guantes boxeo 12oz cuero sintetico", 54000, 95),
+  new Producto("vendas de boxeo elastizadas par", 7500, 380),
+  new Producto("bolsa de boxeo rellena 100cm", 145000, 45),
+  new Producto("colchoneta yoga fitness 10mm", 24000, 270),
+  new Producto("mat yoga antideslizante 6mm", 29000, 220),
+  new Producto("banda elastica resistencia nivel medio", 9800, 410),
+  new Producto("set bandas circulares tela x3", 16500, 260),
+  new Producto("mancuerna hexagonal recubierta 5kg", 22000, 190),
+  new Producto("mancuerna hexagonal recubierta 10kg", 41000, 140),
+  new Producto("pesa rusa kettlebell 8kg", 46000, 115),
+  new Producto("rueda abdominal doble rueda", 15000, 230),
+  new Producto("soga para saltar velocidad cable acero", 11200, 310),
+  new Producto("barra dominadas puerta extensible", 32000, 150),
+  new Producto("roller abdominales y flexiones", 21000, 175),
+  new Producto("botella deportiva termica acero 750ml", 18500, 360),
+  new Producto("caramagnola ciclismo 600ml", 7900, 450),
+  new Producto("mochila hidratacion running 5L", 44000, 105),
+  new Producto("bolso deportivo mediano 40L", 38000, 180),
+  new Producto("raqueta de tenis aluminio adulto", 68000, 85),
+  new Producto("tubo pelotas de tenis x3", 14000, 290),
+  new Producto("paleta de padel fibra de vidrio", 89000, 125),
+  new Producto("tubo pelotas de padel x3", 12500, 330),
+  new Producto("raqueta de badmington par con volantes", 35000, 95),
+  new Producto("set ping pong 2 paletas y 3 pelotas", 27500, 140),
+  new Producto("antiparras natacion antirreflex", 16000, 260),
+  new Producto("gorro de natacion silicona", 8500, 350),
+  new Producto("tabla de natacion goma eva", 19000, 130),
+  new Producto("casco ciclismo urbano regulable", 52000, 110),
+  new Producto("inflador de pie con manometro", 28000, 155),
+  new Producto("kit reparacion camara bicicleta", 6400, 420),
+  new Producto("luz led trasera bicicleta recargable", 11800, 280),
+  new Producto("rodillera elastica deportiva par", 15500, 245),
+  new Producto("tobillera compresion ajustable par", 13500, 275),
+  new Producto("munequera deportiva absorbente par", 6900, 390),
+  new Producto("silbato arbitro plastico con cordon", 3500, 480),
+  new Producto("cronometro digital deportivo", 17500, 165),
+  new Producto("conos entrenamientos flexibles pack x10", 14800, 200),
+  new Producto("escalera coordinacion agilidad 6m", 23500, 120),
+  new Producto("sillon inflable camping portatil", 62000, 75)
+];
 
 categoria1.agregarProducto(productos1);
 categoria2.agregarProducto(productos2);
 categoria3.agregarProducto(productos3);
 categoria4.agregarProducto(productos4);
+categoria5.agregarProducto(productos5);
+categoria6.agregarProducto(productos6);
+categoria7.agregarProducto(productos7);
 
-
-const categorias1 = [categoria1, categoria2, categoria3, categoria4];
-const categorias2 = [categoria1, categoria2, categoria3];
+const categorias1 = [categoria1, categoria2, categoria3, categoria4, categoria5, categoria6];
+const categorias2 = [categoria1, categoria2, categoria3, categoria5];
 const categorias3 = [categoria1, categoria2, categoria4];
-const categorias4 = [categoria1, categoria3, categoria4];
+const categorias4 = [categoria1, categoria3, categoria4, categoria5,categoria6, categoria7];
 
 fecha1.agregarCategoria(categorias1);
 fecha2.agregarCategoria(categorias2);
 fecha3.agregarCategoria(categorias3);
 fecha4.agregarCategoria(categorias4);
-
 
 export const fechas = [fecha1, fecha2, fecha3, fecha4];

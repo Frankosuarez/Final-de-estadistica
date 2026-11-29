@@ -1,5 +1,3 @@
-import { calcularCuartiles } from "../../../Backend/FuncionesEstadisticas.js";
-
 export function listarProductos(categoria)
 {
     const contenedor = document.getElementById("datos-de-tabla");
@@ -23,9 +21,13 @@ export function listarProductos(categoria)
 
     cabecera.appendChild(cabeceraGanancias);
 
+    let LIMITE = 0;
+
     let productos = categoria.productos;
 
     productos.forEach(producto => {
+
+        if(LIMITE == 14){ return};
 
         const fila = document.createElement("tr");
 
@@ -48,11 +50,8 @@ export function listarProductos(categoria)
         fila.appendChild(gananciaDeProducto);
 
         contenedor.appendChild(fila);
+
+        LIMITE++;
     })
-
-    const precios = productos.map(producto => producto.precio);
-
-    let datos = calcularCuartiles(precios);
-    console.log(datos);
 
 }
