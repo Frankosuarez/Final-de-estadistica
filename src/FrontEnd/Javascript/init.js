@@ -43,6 +43,9 @@ function cargarTablaDeProductos(categoria)
   const titulo = document.getElementById("titulo");
   titulo.textContent = "Productos";
 
+    const subtitulo = document.getElementById("subtitulo");
+    subtitulo.hidden = true;
+
   const tabla = document.getElementById("tabla");
     tabla.innerHTML = `<thead>
                            <tr id="cabecera-de-tabla"></tr>
@@ -101,11 +104,14 @@ function cargarTablaDeProductos(categoria)
 }
 
 
-
 function cargarTablaDeCategorias(categorias) {
 
     const titulo = document.getElementById("titulo");
     titulo.textContent = "Categorias";
+
+    const subtitulo = document.getElementById("subtitulo");
+    subtitulo.textContent = "Para ver los productos de una categoria, haga click en el nombre de la misma.";
+    subtitulo.hidden = false;
 
     const tabla = document.getElementById("tabla");
       tabla.innerHTML = `<thead>
@@ -151,6 +157,10 @@ function cargarTablaDeFechas(fechas)
 {
     const titulo = document.getElementById("titulo");
     titulo.textContent = "Fechas";
+
+    const subtitulo = document.getElementById("subtitulo");
+    subtitulo.textContent = "Para ver en detalle las categorias, haga click en el la fecha que desea ver.";
+    subtitulo.hidden = false;
 
     const tabla = document.getElementById("tabla");
       tabla.innerHTML = `<thead>

@@ -4,7 +4,6 @@
 
 body {
     margin: 0;
-    padding: 35px;
     font-family: 'Segoe UI', Arial, sans-serif;
     background-color: #f3f5f9;
     color: #263247;
@@ -63,11 +62,17 @@ h1, h2, h3 {
 #tabla tbody tr:hover {
     background-color: #eaf0ff;
     transition: background-color 0.2s ease;
+    cursor: pointer;
 }
 
 #tabla tbody tr:last-child td {
     border-bottom: none;
 }
+
+.container{
+    padding: 35px;
+}
+
 .grafico-circular-contenedor,
 .grafico-dispersion-contenedor,
 .grafico-de-caja-contenedor {
@@ -519,8 +524,8 @@ h1, h2, h3 {
     min-height: 220px;
     padding: 30px 50px 15px;
 
-    background-color: white;
-    color: #000000;
+    background-color: #085e0f;
+    color: #ffffff;
 
     display: flex;
     flex-direction: column;
@@ -530,3 +535,33 @@ h1, h2, h3 {
     flex-shrink: 0;
 }
 
+.cabecera-principal{
+    width: calc(100% + 70px);
+    margin-left: -35px;
+    margin-top: auto;
+
+    min-height: 155px;
+    padding: 30px 50px 15px;
+
+    /* background-color: #252528; */
+    background-color: #085e0f;
+    color: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+    justify-content:flex-start;
+
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+.cabecera-principal h1{
+    position: relative;
+    color: white;
+    bottom: 40px;
+
+    text-decoration-line: underline;
+    text-decoration-color:#0bab19;
+    text-decoration-style:solid;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 10px;
+}
