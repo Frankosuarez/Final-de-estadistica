@@ -14,6 +14,7 @@ import { renderizarHistograma } from "./Graficos/histograma.js";
 import { listarPorcentajes } from "./TablaDeGraficos/TablaGraficoCircular.js";
 import { generarTablaDeCaja } from "./TablaDeGraficos/TablaDeGraficoCaja.js";
 import { inicializarFormularioEstimacion } from "./TablaDeGraficos/FormularioDeRecta.js";
+import { generarTablaDeHistograma } from "./TablaDeGraficos/TablaDeHistograma.js";
 
 
 let anterior = [];
@@ -67,7 +68,6 @@ function cargarTablaDeProductos(categoria)
     contenedorDeEstadisticas.appendChild(estadisticas);
 
     //cargar graficos
-
     const contenedorDeGraficos = document.getElementById("graficos-contenedor");
     contenedorDeGraficos.innerHTML = "";
 
@@ -95,20 +95,23 @@ function cargarTablaDeProductos(categoria)
     contenedorCaja.appendChild(canvasCaja);
 
     //histograma
-    const contenedorDeHistograma = document.createElement("div")
+    const contenedorDeHistograma = document.createElement("div");
     contenedorDeHistograma.id = "histograma-contenedor";
     contenedorDeHistograma.className = "histograma-contenedor";
 
     const histograma = document.createElement("canvas");
     histograma.className = "histograma";
 
+    const tablaDeHistograma = generarTablaDeHistograma(categoria);
+
+    contenedorDeHistograma.appendChild(tablaDeHistograma);
     contenedorDeHistograma.appendChild(histograma);
 
     renderizarHistograma(histograma, categoria);
 
     contenedorDeGraficos.appendChild(contenedorDispersion);
     contenedorDeGraficos.appendChild(contenedorCaja);
-    contenedorDeGraficos.appendChild(histograma);
+    contenedorDeGraficos.appendChild(contenedorDeHistograma);
     
 
     actualizarGraficos(categoria);

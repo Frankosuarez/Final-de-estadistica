@@ -181,3 +181,41 @@ export function estimarVentas(puntos, precio) {
 
     return regresion.a + regresion.b * precio;
 }
+
+
+export function generarIntervalos(ventas) {
+
+    const cantidadIntervalos = Math.ceil(Math.sqrt(ventas.length));
+
+    const minimo = Math.min(...ventas);
+    const maximo = Math.max(...ventas);
+
+    const amplitud = (maximo - minimo) / cantidadIntervalos || 1;
+
+    const intervalos = [];
+
+    for (let i = 0; i < cantidadIntervalos; i++) {
+
+        const inicio = minimo + i * amplitud;
+        const fin = inicio + amplitud;
+
+        intervalos.push({
+            inicio,
+            fin,
+            frecuencia: 0
+        });
+    }
+
+    ventas.forEach(venta => {
+
+        let indice = Math.floor((venta - minimo) / amplitud);
+
+        if (indice >= cantidadIntervalos) {
+            indice = cantidadIntervalos - 1;
+        }
+
+        intervalos[indice].frecuencia++;
+    });
+
+    return intervalos;
+}

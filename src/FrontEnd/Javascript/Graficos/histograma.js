@@ -1,38 +1,11 @@
+import { generarIntervalos } from "../../../Backend/FuncionesEstadisticas.js";
+
 export function renderizarHistograma(canvas, categoria) {
 
+    // Obtener las ventas de los productos
     const ventas = categoria.productos.map(producto => producto.ventas);
 
-    const cantidadIntervalos = Math.ceil(Math.sqrt(ventas.length));
-
-    const minimo = Math.min(...ventas);
-    const maximo = Math.max(...ventas);
-
-    const amplitud = (maximo - minimo) / cantidadIntervalos || 1;
-
-    const intervalos = [];
-
-    for (let i = 0; i < cantidadIntervalos; i++) {
-
-        const inicio = minimo + i * amplitud;
-        const fin = inicio + amplitud;
-
-        intervalos.push({
-            inicio,
-            fin,
-            frecuencia: 0
-        });
-    }
-
-    ventas.forEach(venta => {
-
-        let indice = Math.floor((venta - minimo) / amplitud);
-
-        if (indice >= cantidadIntervalos) {
-            indice = cantidadIntervalos - 1;
-        }
-
-        intervalos[indice].frecuencia++;
-    });
+    const intervalos = generarIntervalos(ventas);
 
     const etiquetas = intervalos.map(intervalo =>
         `${Math.round(intervalo.inicio)} - ${Math.round(intervalo.fin)}`
@@ -40,12 +13,14 @@ export function renderizarHistograma(canvas, categoria) {
 
     const frecuencias = intervalos.map(intervalo => intervalo.frecuencia);
 
+    // Destruir gráfico anterior
     const graficoExistente = Chart.getChart(canvas);
 
     if (graficoExistente) {
         graficoExistente.destroy();
     }
 
+    // Crear histograma
     return new Chart(canvas, {
         type: "bar",
 

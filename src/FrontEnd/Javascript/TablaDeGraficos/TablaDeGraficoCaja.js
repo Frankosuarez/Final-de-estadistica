@@ -13,6 +13,7 @@ export function generarTablaDeCaja(categoria)
     }));
 
     const tabla = generarTabla(datosTabla);
+    tabla.className = "tabla-de-dispersion";
 
     const cabecera = document.createElement("thead");
 
