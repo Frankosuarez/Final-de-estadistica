@@ -45,9 +45,9 @@ También se analizan los ingresos generados por cada producto y categoría.
 
 **Fórmula de ingresos:**
 
-\[
-Ingresos = Precio * Cantidad vendida
-\]
+$$
+Ingresos = Precio \times Cantidad\ vendida
+$$
 
 ### 2. Medidas estadísticas
 
@@ -75,9 +75,9 @@ Calcula el promedio de un conjunto de valores mediante la suma de todas las obse
 
 **Fórmula:**
 
-\[
-\bar{x}=\frac{\sum_{i=1}^{N}x_i}{N}
-\]
+$$
+\bar{x} = \frac{\sum_{i=1}^{N} x_i}{N}
+$$
 
 #### 3.2. Mediana
 
@@ -90,9 +90,9 @@ Representa el valor central de un conjunto de datos previamente ordenados de men
 
 **Fórmula para N par:**
 
-\[
-Me=\frac{x_{N/2}+x_{(N/2)+1}}{2}
-\]
+$$
+Me = \frac{x_{N/2} + x_{(N/2)+1}}{2}
+$$
 
 #### 3.3. Varianza poblacional
 
@@ -102,9 +102,9 @@ Mide la dispersión de los valores respecto de la media. Cuanto mayor sea la var
 
 **Fórmula:**
 
-\[
-\sigma^2=\frac{\sum_{i=1}^{N}x_i^2}{N}-\bar{x}^2
-\]
+$$
+\sigma^2 = \frac{\sum_{i=1}^{N} x_i^2}{N} - \bar{x}^2
+$$
 
 #### 3.4. Desvío estándar
 
@@ -114,9 +114,9 @@ Se obtiene mediante la raíz cuadrada de la varianza. Permite interpretar la dis
 
 **Fórmula:**
 
-\[
-\sigma=\sqrt{\sigma^2}
-\]
+$$
+\sigma = \sqrt{\sigma^2}
+$$
 
 #### 3.5. Coeficiente de variación
 
@@ -126,9 +126,9 @@ Expresa la dispersión relativa de un conjunto de datos respecto de su media, en
 
 **Fórmula:**
 
-\[
-CV=\frac{\sigma}{\bar{x}}\times100
-\]
+$$
+CV = \frac{\sigma}{\bar{x}} \times 100
+$$
 
 #### 3.6. Covarianza
 
@@ -138,11 +138,11 @@ Permite analizar cómo varían conjuntamente dos variables. En esta aplicación 
 
 **Fórmula:**
 
-\[
-Cov(X,Y)=\frac{\sum_{i=1}^{N}x_i y_i}{N}-\bar{x}\bar{y}
-\]
+$$
+Cov(X,Y) = \frac{\sum_{i=1}^{N} x_i y_i}{N} - \bar{x}\bar{y}
+$$
 
-Interpretación:
+**Interpretación:**
 
 - **Covarianza positiva:** ambas variables tienden a aumentar conjuntamente.
 - **Covarianza negativa:** cuando una variable aumenta, la otra tiende a disminuir.
@@ -156,11 +156,11 @@ Determina la intensidad y dirección de la relación lineal entre dos variables.
 
 **Fórmula:**
 
-\[
-r=\frac{Cov(X,Y)}{\sigma_X\cdot\sigma_Y}
-\]
+$$
+r = \frac{Cov(X,Y)}{\sigma_X \times \sigma_Y}
+$$
 
-Interpretación:
+**Interpretación:**
 
 - **r = 1:** correlación lineal positiva perfecta.
 - **r cercano a 1:** correlación positiva fuerte.
@@ -178,21 +178,21 @@ Primero se obtiene la sumatoria de las ganancias de todas las categorías.
 
 **Fórmula:**
 
-\[
-G_T=\sum_{i=1}^{N}G_i
-\]
+$$
+G_T = \sum_{i=1}^{N} G_i
+$$
 
 Luego se calcula el porcentaje correspondiente a cada categoría:
 
-\[
-P_i=\frac{G_i}{G_T}\times100
-\]
+$$
+P_i = \frac{G_i}{G_T} \times 100
+$$
 
-Donde:
+**Donde:**
 
-- \(G_T\): ganancias totales.
-- \(G_i\): ganancias de una categoría.
-- \(P_i\): porcentaje de participación de la categoría.
+- $G_T$: ganancias totales.
+- $G_i$: ganancias de una categoría.
+- $P_i$: porcentaje de participación de la categoría.
 
 #### 3.9. Cuartiles y rango intercuartílico
 
@@ -210,19 +210,19 @@ El rango intercuartílico representa la amplitud del 50 % central de los datos.
 
 **Fórmula:**
 
-\[
-RIC=Q3-Q1
-\]
+$$
+RIC = Q3 - Q1
+$$
 
 Para identificar posibles valores atípicos se utilizan los límites:
 
-\[
-LI=Q1-1.5\cdot RIC
-\]
+$$
+LI = Q1 - 1.5 \times RIC
+$$
 
-\[
-LS=Q3+1.5\cdot RIC
-\]
+$$
+LS = Q3 + 1.5 \times RIC
+$$
 
 Los valores que se encuentren por debajo del límite inferior o por encima del límite superior se consideran posibles valores atípicos (outliers).
 
@@ -236,28 +236,28 @@ En la aplicación se utiliza para analizar la relación entre el precio de los p
 
 **Ecuación de la recta:**
 
-\[
-y=a+bx
-\]
+$$
+y = a + bx
+$$
 
-Donde:
+**Donde:**
 
-- \(a\): ordenada al origen.
-- \(b\): pendiente de la recta.
-- \(x\): precio del producto.
-- \(y\): cantidad estimada de ventas.
+- $a$: ordenada al origen.
+- $b$: pendiente de la recta.
+- $x$: precio del producto.
+- $y$: cantidad estimada de ventas.
 
 **Cálculo de la pendiente:**
 
-\[
-b=\frac{N\sum xy-\sum x\sum y}{N\sum x^2-(\sum x)^2}
-\]
+$$
+b = \frac{N\sum xy - \sum x \sum y}{N\sum x^2 - (\sum x)^2}
+$$
 
 **Cálculo de la ordenada al origen:**
 
-\[
-a=\frac{\sum y-b\sum x}{N}
-\]
+$$
+a = \frac{\sum y - b\sum x}{N}
+$$
 
 #### 3.11. Estimación de ventas
 
@@ -267,9 +267,9 @@ Utiliza los coeficientes obtenidos mediante la regresión lineal para estimar la
 
 **Fórmula:**
 
-\[
-Y_{estimado}=a+b\cdot X
-\]
+$$
+Y_{estimado} = a + b \times X
+$$
 
 La estimación permite analizar cómo podría variar la cantidad de ventas al modificar el precio de un producto, según la tendencia lineal observada en los datos.
 
@@ -283,21 +283,21 @@ La cantidad de intervalos se calcula utilizando la raíz cuadrada del número de
 
 **Fórmula:**
 
-\[
-K=\lceil\sqrt{N}\rceil
-\]
+$$
+K = \lceil \sqrt{N} \rceil
+$$
 
-Donde:
+**Donde:**
 
 - K: cantidad de intervalos.
 - N: cantidad de observaciones.
-- \(\lceil \ \rceil\): redondeo hacia arriba.
+- $\lceil \ \rceil$: redondeo hacia arriba.
 
 La amplitud de cada intervalo se obtiene mediante:
 
-\[
-A=\frac{X_{max}-X_{min}}{K}
-\]
+$$
+A = \frac{X_{max} - X_{min}}{K}
+$$
 
 Finalmente, se contabiliza la cantidad de observaciones que pertenecen a cada intervalo, obteniendo su frecuencia absoluta.
 
@@ -311,7 +311,7 @@ La aplicación cuenta con diferentes representaciones visuales para facilitar la
 
 Permite visualizar la proporción de los ingresos generados por cada categoría respecto del ingreso total del establecimiento.
 
-![Gráficos estadísticos](docs/imagenes/graficoCircular.png)
+![Gráfico circular](docs/imagenes/graficoCircular.png)
 
 También permite analizar la participación de las categorías en distintos períodos.
 
@@ -319,7 +319,7 @@ También permite analizar la participación de las categorías en distintos per�
 
 Representa la relación entre el precio de los productos (X) y la cantidad de unidades vendidas (Y).
 
-![Gráficos estadísticos](docs/imagenes/graficoDeDispersion.png)
+![Gráfico de dispersión](docs/imagenes/graficoDeDispersion.png)
 
 Se incorpora una recta de regresión lineal para identificar tendencias y realizar estimaciones de ventas a partir de un precio determinado.
 
@@ -327,11 +327,11 @@ Se incorpora una recta de regresión lineal para identificar tendencias y realiz
 
 Representa la distribución de precios de los productos pertenecientes a una categoría.
 
-![Gráficos estadísticos](docs/imagenes/graficoDeCaja.png)
+![Diagrama de caja y bigotes](docs/imagenes/graficoDeCaja.png)
 
 Permite identificar:
 
-- Mediana de ventas.
+- Mediana de los datos.
 - Primer y tercer cuartil.
 - Rango intercuartílico.
 - Valores mínimos y máximos.
@@ -341,7 +341,7 @@ Permite identificar:
 
 Representa la distribución de frecuencias de las cantidades vendidas por los productos de una categoría.
 
-![Gráficos estadísticos](docs/imagenes/histograma.png)
+![Histograma](docs/imagenes/histograma.png)
 
 Los datos se agrupan automáticamente en intervalos, permitiendo observar la concentración y dispersión de las ventas.
 
@@ -349,8 +349,9 @@ Los datos se agrupan automáticamente en intervalos, permitiendo observar la con
 
 Permite comparar los ingresos obtenidos durante distintos meses, identificando variaciones positivas o negativas respecto de períodos anteriores.
 
-![Gráficos estadísticos](docs/imagenes/graficoDeLineas.png)
+![Gráfico de líneas](docs/imagenes/graficoDeLineas.png)
 
+---
 
 ## 🛠️ Tecnologías utilizadas
 
