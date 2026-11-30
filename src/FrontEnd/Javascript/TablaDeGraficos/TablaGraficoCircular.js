@@ -1,9 +1,7 @@
-//acomodar mañana
 import { calcularPorcentajeGanancia } from "../../../Backend/FuncionesEstadisticas.js";
 
 export function listarPorcentajes(categorias) 
 {
-    // Tabla de categorías
     const tablaCategorias = document.createElement("table");
     tablaCategorias.id = "tabla-categorias";
     tablaCategorias.className = "tabla-categorias";

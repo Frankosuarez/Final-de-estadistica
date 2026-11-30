@@ -15,6 +15,7 @@ import { listarPorcentajes } from "./TablaDeGraficos/TablaGraficoCircular.js";
 import { generarTablaDeCaja } from "./TablaDeGraficos/TablaDeGraficoCaja.js";
 import { inicializarFormularioEstimacion } from "./TablaDeGraficos/FormularioDeRecta.js";
 import { generarTablaDeHistograma } from "./TablaDeGraficos/TablaDeHistograma.js";
+import { generarFormulario } from "./Tablas/formularioDeProducto.js";
 
 
 let anterior = [];
@@ -40,13 +41,15 @@ function actualizarGraficos(categoria)
   renderizarGraficoDeCaja(canvasCaja, preciosDeProductos);
 }
 
-function cargarTablaDeProductos(categoria)
+export function cargarTablaDeProductos(categoria)
 {
   const titulo = document.getElementById("titulo");
   titulo.textContent = "Productos";
 
-    const subtitulo = document.getElementById("subtitulo");
-    subtitulo.hidden = true;
+  const subtitulo = document.getElementById("subtitulo");
+  subtitulo.hidden = true;
+
+  let limite = 0;
 
   const tabla = document.getElementById("tabla");
     tabla.innerHTML = `<thead>
@@ -54,13 +57,34 @@ function cargarTablaDeProductos(categoria)
                        </thead>
                        <tbody id="datos-de-tabla"></tbody>`
     
-    listarProductos(categoria);
+    listarProductos(categoria, limite);
+
+    const contenedorDeBotones = document.createElement("div");
+    contenedorDeBotones.id = "contenedor-de-botones";
+    contenedorDeBotones.classList = "contenedor-de-botones";
 
     const btn = document.createElement("button");
     btn.textContent = "volver";
-    btn.addEventListener("click", () => { cargarTablaDeCategorias(anterior); }) //ver dps
+    btn.className = "btn-agregar-producto";
+    btn.addEventListener("click", () => { cargarTablaDeCategorias(anterior); })
 
-    tabla.appendChild(btn);
+    contenedorDeBotones.appendChild(btn);
+
+    const btnMasProductos = document.createElement("button");
+    btnMasProductos.textContent = "Listar todos los productos";
+    btnMasProductos.className = "btn-mas-productos";
+
+    btnMasProductos.addEventListener("click", () => {
+      listarProductos(categoria, 18);
+    })
+
+    contenedorDeBotones.appendChild(btnMasProductos);
+
+    //formulario
+    const formulario = generarFormulario(categoria);
+    contenedorDeBotones.appendChild(formulario);
+
+    tabla.appendChild(contenedorDeBotones);
 
     //tablas con las estadisticas
     const contenedorDeEstadisticas = document.getElementById("estadisticas");

@@ -1,8 +1,11 @@
-export function listarProductos(categoria)
+export function listarProductos(categoria, limite)
 {
     const contenedor = document.getElementById("datos-de-tabla");
+    contenedor.innerHTML = "";
 
     const cabecera = document.getElementById("cabecera-de-tabla");
+    cabecera.innerHTML = "";
+    
     const cabeceraProducto = document.createElement("th");
     cabeceraProducto.textContent = "Producto";
     
@@ -21,7 +24,7 @@ export function listarProductos(categoria)
 
     cabecera.appendChild(cabeceraGanancias);
 
-    let LIMITE = 0;
+    let LIMITE = limite;
 
     let productos = categoria.productos;
 

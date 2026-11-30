@@ -695,3 +695,116 @@ h1, h2, h3 {
     background-color: #d9f5dc;
     transition: background-color 0.2s ease;
 }
+
+
+
+.btn-agregar-producto {
+    padding: 12px 20px;
+    background-color: #198754;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn-agregar-producto:hover {
+    background-color: #146c43;
+}
+
+/* Fondo del modal */
+.modal-producto {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.modal-producto.activo {
+    display: flex;
+}
+
+/* Formulario */
+.formulario-producto {
+    width: 380px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+.formulario-producto h2 {
+    text-align: center;
+    margin-top: 0;
+    color: #263247;
+}
+
+.formulario-producto label {
+    font-weight: 600;
+    color: #263247;
+}
+
+.formulario-producto input {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.formulario-producto input:focus {
+    outline: none;
+    border-color: #198754;
+}
+
+.acciones-formulario {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.acciones-formulario button {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-cancelar {
+    background-color: #6c757d;
+}
+
+.btn-crear {
+    background-color: #198754;
+}
+
+
+.contenedor-de-botones{
+    display: flex;
+    justify-content:space-around;
+    position: relative;
+    padding-left: 440px;
+
+    width: 100%;
+}
+
+.btn-mas-productos{
+    background-color: #198754;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
