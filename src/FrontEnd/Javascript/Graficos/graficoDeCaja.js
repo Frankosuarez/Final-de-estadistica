@@ -66,39 +66,3 @@ export function renderizarGraficoDeCaja(canvas, precios)
         }
     });
 }
-    //const graficoExistente = Chart.getChart(canvas);
-  
-//   const datosBoxplot = [precios];
-
-//   if (graficoExistente) {
-//       graficoExistente.data.datasets[0].data = datosBoxplot;
-//       graficoExistente.update();
-//       return graficoExistente;
-//   }
-
-//   return new Chart(canvas, {
-//       type: 'boxplot',
-
-//       data: {
-//           labels: ['Distribución de precios'],
-//           datasets: [{
-//               label: 'Precios',
-//               data: datosBoxplot,
-
-//               backgroundColor: 'rgba(54, 162, 235, 0.3)',
-//               borderColor: 'rgb(54, 162, 235)',
-//               borderWidth: 2,
-
-//               outlierColor: 'red',
-//               outlierRadius: 5,
-//               outlierBorderColor: 'red',
-//               outlierBorderWidth: 2
-//           }]
-//       },
-
-//       options: {
-//           responsive: true,
-//           maintainAspectRatio: false
-//       }
-//   });
-// }

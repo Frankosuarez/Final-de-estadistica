@@ -2,7 +2,6 @@ import { generarIntervalos } from "../../../Backend/FuncionesEstadisticas.js";
 
 export function renderizarHistograma(canvas, categoria) {
 
-    // Obtener las ventas de los productos
     const ventas = categoria.productos.map(producto => producto.ventas);
 
     const intervalos = generarIntervalos(ventas);
@@ -13,14 +12,12 @@ export function renderizarHistograma(canvas, categoria) {
 
     const frecuencias = intervalos.map(intervalo => intervalo.frecuencia);
 
-    // Destruir gráfico anterior
     const graficoExistente = Chart.getChart(canvas);
 
     if (graficoExistente) {
         graficoExistente.destroy();
     }
 
-    // Crear histograma
     return new Chart(canvas, {
         type: "bar",
 
